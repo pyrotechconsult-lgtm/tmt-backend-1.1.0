@@ -1,0 +1,289 @@
+{
+ "name": "Integrated BF-BOF with hot charging",
+ "product": {
+  "target_t_y": 450000.0
+ },
+ "nodes": [
+  {
+   "id": "ORE",
+   "type": "ore_yard",
+   "params": {}
+  },
+  {
+   "id": "COAL",
+   "type": "coal_yard",
+   "params": {}
+  },
+  {
+   "id": "SCRAP",
+   "type": "scrap_yard",
+   "params": {
+    "capacity": 400000.0
+   }
+  },
+  {
+   "id": "SP",
+   "type": "sinter_plant",
+   "params": {
+    "capacity": 900000.0
+   }
+  },
+  {
+   "id": "PP",
+   "type": "pellet_plant",
+   "params": {
+    "capacity": 300000.0
+   }
+  },
+  {
+   "id": "CO",
+   "type": "coke_ovens",
+   "params": {
+    "capacity": 400000.0
+   }
+  },
+  {
+   "id": "BF",
+   "type": "blast_furnace",
+   "params": {
+    "capacity": 650000.0,
+    "volume_m3": 850
+   }
+  },
+  {
+   "id": "BOF",
+   "type": "bof",
+   "params": {
+    "capacity": 700000.0,
+    "heat_t": 70
+   }
+  },
+  {
+   "id": "LF",
+   "type": "ladle_furnace",
+   "params": {
+    "capacity": 750000.0
+   }
+  },
+  {
+   "id": "CCM",
+   "type": "caster",
+   "params": {
+    "capacity": 700000.0,
+    "strands": 6
+   }
+  },
+  {
+   "id": "HOT",
+   "type": "hot_transfer",
+   "params": {}
+  },
+  {
+   "id": "YARD",
+   "type": "billet_yard",
+   "params": {}
+  },
+  {
+   "id": "O2",
+   "type": "oxygen_plant",
+   "params": {}
+  },
+  {
+   "id": "CPP",
+   "type": "power_plant",
+   "params": {
+    "capacity_MW": 18
+   }
+  },
+  {
+   "id": "WTP",
+   "type": "water_plant",
+   "params": {}
+  },
+  {
+   "id": "RHF",
+   "type": "reheat_furnace",
+   "params": {
+    "fuel": "mixed_gas",
+    "site_gas": 1,
+    "length_m": 14,
+    "air_preheat_C": 450
+   }
+  },
+  {
+   "id": "DSC",
+   "type": "descaler",
+   "params": {}
+  },
+  {
+   "id": "RM",
+   "type": "roughing_mill",
+   "params": {}
+  },
+  {
+   "id": "CS1",
+   "type": "crop_shear",
+   "params": {}
+  },
+  {
+   "id": "IM",
+   "type": "intermediate_mill",
+   "params": {}
+  },
+  {
+   "id": "FM",
+   "type": "finishing_mill",
+   "params": {}
+  },
+  {
+   "id": "QST",
+   "type": "qst_box",
+   "params": {}
+  },
+  {
+   "id": "BED",
+   "type": "cooling_bed",
+   "params": {}
+  },
+  {
+   "id": "CSH",
+   "type": "cold_shear",
+   "params": {}
+  },
+  {
+   "id": "BND",
+   "type": "bundling",
+   "params": {}
+  },
+  {
+   "id": "DSP",
+   "type": "dispatch",
+   "params": {}
+  }
+ ],
+ "edges": [
+  {
+   "source": "ORE",
+   "target": "SP",
+   "share": 1
+  },
+  {
+   "source": "COAL",
+   "target": "CO",
+   "share": 1
+  },
+  {
+   "source": "CO",
+   "target": "SP",
+   "share": 1
+  },
+  {
+   "source": "CO",
+   "target": "BF",
+   "share": 1
+  },
+  {
+   "source": "SP",
+   "target": "BF",
+   "share": 1
+  },
+  {
+   "source": "PP",
+   "target": "BF",
+   "share": 1
+  },
+  {
+   "source": "BF",
+   "target": "BOF",
+   "share": 1
+  },
+  {
+   "source": "SCRAP",
+   "target": "BOF",
+   "share": 1
+  },
+  {
+   "source": "BOF",
+   "target": "LF",
+   "share": 1
+  },
+  {
+   "source": "LF",
+   "target": "CCM",
+   "share": 1
+  },
+  {
+   "source": "CCM",
+   "target": "HOT",
+   "share": 1
+  },
+  {
+   "source": "CCM",
+   "target": "YARD",
+   "share": 1
+  },
+  {
+   "source": "HOT",
+   "target": "RHF",
+   "share": 0.75
+  },
+  {
+   "source": "YARD",
+   "target": "RHF",
+   "share": 0.25
+  },
+  {
+   "source": "RHF",
+   "target": "DSC",
+   "share": 1.0
+  },
+  {
+   "source": "DSC",
+   "target": "RM",
+   "share": 1.0
+  },
+  {
+   "source": "RM",
+   "target": "CS1",
+   "share": 1.0
+  },
+  {
+   "source": "CS1",
+   "target": "IM",
+   "share": 1.0
+  },
+  {
+   "source": "IM",
+   "target": "FM",
+   "share": 1.0
+  },
+  {
+   "source": "FM",
+   "target": "QST",
+   "share": 1.0
+  },
+  {
+   "source": "QST",
+   "target": "BED",
+   "share": 1.0
+  },
+  {
+   "source": "BED",
+   "target": "CSH",
+   "share": 1.0
+  },
+  {
+   "source": "CSH",
+   "target": "BND",
+   "share": 1.0
+  },
+  {
+   "source": "BND",
+   "target": "DSP",
+   "share": 1.0
+  }
+ ],
+ "schema_version": 1,
+ "chemistry": {},
+ "factors": {}
+}

@@ -1,0 +1,358 @@
+{
+ "name": "Two-line complex: 3-strand slit line and heavy bar line",
+ "product": {
+  "target_t_y": 900000.0
+ },
+ "nodes": [
+  {
+   "id": "SCRAP",
+   "type": "scrap_yard",
+   "params": {
+    "capacity": 1200000.0
+   }
+  },
+  {
+   "id": "DRI",
+   "type": "gas_dri",
+   "params": {
+    "capacity": 900000.0
+   }
+  },
+  {
+   "id": "EAF",
+   "type": "eaf",
+   "params": {
+    "capacity": 1250000.0,
+    "heat_t": 150
+   }
+  },
+  {
+   "id": "LF",
+   "type": "ladle_furnace",
+   "params": {
+    "capacity": 1300000.0
+   }
+  },
+  {
+   "id": "CCM",
+   "type": "caster",
+   "params": {
+    "capacity": 1250000.0,
+    "strands": 8
+   }
+  },
+  {
+   "id": "HOT",
+   "type": "hot_transfer",
+   "params": {
+    "time_s": 300
+   }
+  },
+  {
+   "id": "YARD",
+   "type": "billet_yard",
+   "params": {}
+  },
+  {
+   "id": "O2",
+   "type": "oxygen_plant",
+   "params": {}
+  },
+  {
+   "id": "WTP",
+   "type": "water_plant",
+   "params": {
+    "capacity_m3_h": 6000
+   }
+  },
+  {
+   "id": "RHF-A",
+   "type": "reheat_furnace",
+   "params": {
+    "length_m": 18
+   }
+  },
+  {
+   "id": "DSC-A",
+   "type": "descaler",
+   "params": {}
+  },
+  {
+   "id": "RM-A",
+   "type": "roughing_mill",
+   "params": {}
+  },
+  {
+   "id": "CS1-A",
+   "type": "crop_shear",
+   "params": {}
+  },
+  {
+   "id": "IM-A",
+   "type": "intermediate_mill",
+   "params": {}
+  },
+  {
+   "id": "FM-A",
+   "type": "finishing_mill",
+   "params": {
+    "diameter_mm": 10,
+    "strands": 3,
+    "speed_m_s": 13,
+    "motor_kW": 1100,
+    "roll_mm": 330
+   }
+  },
+  {
+   "id": "QST-A",
+   "type": "qst_box",
+   "params": {
+    "bore_mm": 28,
+    "active": 4,
+    "pump_m3_h": 2200
+   }
+  },
+  {
+   "id": "BED-A",
+   "type": "cooling_bed",
+   "params": {
+    "length_m": 120,
+    "width_m": 12.5,
+    "pitch_mm": 80
+   }
+  },
+  {
+   "id": "CSH-A",
+   "type": "cold_shear",
+   "params": {}
+  },
+  {
+   "id": "BND-A",
+   "type": "bundling",
+   "params": {}
+  },
+  {
+   "id": "DSP-A",
+   "type": "dispatch",
+   "params": {}
+  },
+  {
+   "id": "RHF-B",
+   "type": "reheat_furnace",
+   "params": {
+    "length_m": 20
+   }
+  },
+  {
+   "id": "DSC-B",
+   "type": "descaler",
+   "params": {}
+  },
+  {
+   "id": "RM-B",
+   "type": "roughing_mill",
+   "params": {}
+  },
+  {
+   "id": "CS1-B",
+   "type": "crop_shear",
+   "params": {}
+  },
+  {
+   "id": "IM-B",
+   "type": "intermediate_mill",
+   "params": {}
+  },
+  {
+   "id": "FM-B",
+   "type": "finishing_mill",
+   "params": {
+    "diameter_mm": 32,
+    "speed_m_s": 5.2,
+    "stands": 2,
+    "motor_kW": 900
+   }
+  },
+  {
+   "id": "QST-B",
+   "type": "qst_box",
+   "params": {
+    "bore_mm": 62,
+    "active": 8,
+    "banks": 10,
+    "cv": 40,
+    "pump_m3_h": 1800,
+    "aim_C": 610
+   }
+  },
+  {
+   "id": "BED-B",
+   "type": "cooling_bed",
+   "params": {
+    "length_m": 84,
+    "width_m": 14,
+    "pitch_mm": 110
+   }
+  },
+  {
+   "id": "CSH-B",
+   "type": "cold_shear",
+   "params": {}
+  },
+  {
+   "id": "BND-B",
+   "type": "bundling",
+   "params": {}
+  },
+  {
+   "id": "DSP-B",
+   "type": "dispatch",
+   "params": {}
+  }
+ ],
+ "edges": [
+  {
+   "source": "SCRAP",
+   "target": "EAF",
+   "share": 1
+  },
+  {
+   "source": "DRI",
+   "target": "EAF",
+   "share": 1
+  },
+  {
+   "source": "EAF",
+   "target": "LF",
+   "share": 1
+  },
+  {
+   "source": "LF",
+   "target": "CCM",
+   "share": 1
+  },
+  {
+   "source": "CCM",
+   "target": "HOT",
+   "share": 1
+  },
+  {
+   "source": "CCM",
+   "target": "YARD",
+   "share": 1
+  },
+  {
+   "source": "HOT",
+   "target": "RHF-A",
+   "share": 1
+  },
+  {
+   "source": "YARD",
+   "target": "RHF-B",
+   "share": 1
+  },
+  {
+   "source": "RHF-A",
+   "target": "DSC-A",
+   "share": 1.0
+  },
+  {
+   "source": "DSC-A",
+   "target": "RM-A",
+   "share": 1.0
+  },
+  {
+   "source": "RM-A",
+   "target": "CS1-A",
+   "share": 1.0
+  },
+  {
+   "source": "CS1-A",
+   "target": "IM-A",
+   "share": 1.0
+  },
+  {
+   "source": "IM-A",
+   "target": "FM-A",
+   "share": 1.0
+  },
+  {
+   "source": "FM-A",
+   "target": "QST-A",
+   "share": 1.0
+  },
+  {
+   "source": "QST-A",
+   "target": "BED-A",
+   "share": 1.0
+  },
+  {
+   "source": "BED-A",
+   "target": "CSH-A",
+   "share": 1.0
+  },
+  {
+   "source": "CSH-A",
+   "target": "BND-A",
+   "share": 1.0
+  },
+  {
+   "source": "BND-A",
+   "target": "DSP-A",
+   "share": 1.0
+  },
+  {
+   "source": "RHF-B",
+   "target": "DSC-B",
+   "share": 1.0
+  },
+  {
+   "source": "DSC-B",
+   "target": "RM-B",
+   "share": 1.0
+  },
+  {
+   "source": "RM-B",
+   "target": "CS1-B",
+   "share": 1.0
+  },
+  {
+   "source": "CS1-B",
+   "target": "IM-B",
+   "share": 1.0
+  },
+  {
+   "source": "IM-B",
+   "target": "FM-B",
+   "share": 1.0
+  },
+  {
+   "source": "FM-B",
+   "target": "QST-B",
+   "share": 1.0
+  },
+  {
+   "source": "QST-B",
+   "target": "BED-B",
+   "share": 1.0
+  },
+  {
+   "source": "BED-B",
+   "target": "CSH-B",
+   "share": 1.0
+  },
+  {
+   "source": "CSH-B",
+   "target": "BND-B",
+   "share": 1.0
+  },
+  {
+   "source": "BND-B",
+   "target": "DSP-B",
+   "share": 1.0
+  }
+ ],
+ "schema_version": 1,
+ "chemistry": {},
+ "factors": {}
+}

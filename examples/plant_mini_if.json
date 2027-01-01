@@ -1,0 +1,226 @@
+{
+ "name": "Coal DRI - induction furnace, direct rolling",
+ "product": {
+  "target_t_y": 220000.0,
+  "side_mm": 130,
+  "height_mm": 130,
+  "length_m": 6
+ },
+ "nodes": [
+  {
+   "id": "SCRAP",
+   "type": "scrap_yard",
+   "params": {
+    "capacity": 300000.0
+   }
+  },
+  {
+   "id": "DRI",
+   "type": "coal_dri",
+   "params": {
+    "capacity": 220000.0
+   }
+  },
+  {
+   "id": "IF",
+   "type": "induction_furnace",
+   "params": {
+    "capacity": 300000.0
+   }
+  },
+  {
+   "id": "LF",
+   "type": "ladle_furnace",
+   "params": {
+    "capacity": 320000.0
+   }
+  },
+  {
+   "id": "CCM",
+   "type": "caster",
+   "params": {
+    "capacity": 300000.0,
+    "strands": 3,
+    "exit_C": 1040,
+    "cast_speed": 3.6
+   }
+  },
+  {
+   "id": "HOT",
+   "type": "hot_transfer",
+   "params": {
+    "time_s": 60,
+    "cover": 0.5
+   }
+  },
+  {
+   "id": "WTP",
+   "type": "water_plant",
+   "params": {
+    "capacity_m3_h": 1200
+   }
+  },
+  {
+   "id": "IH",
+   "type": "induction_heater",
+   "params": {
+    "target_C": 1080,
+    "power_MW": 5
+   }
+  },
+  {
+   "id": "DSC",
+   "type": "descaler",
+   "params": {}
+  },
+  {
+   "id": "RM",
+   "type": "roughing_mill",
+   "params": {
+    "roll_mm": 520,
+    "motor_kW": 350
+   }
+  },
+  {
+   "id": "CS1",
+   "type": "crop_shear",
+   "params": {}
+  },
+  {
+   "id": "IM",
+   "type": "intermediate_mill",
+   "params": {
+    "roll_mm": 400,
+    "motor_kW": 450
+   }
+  },
+  {
+   "id": "FM",
+   "type": "finishing_mill",
+   "params": {
+    "diameter_mm": 12,
+    "speed_m_s": 13,
+    "roll_mm": 320,
+    "motor_kW": 600,
+    "gap_s": 5
+   }
+  },
+  {
+   "id": "QST",
+   "type": "qst_box",
+   "params": {
+    "active": 4,
+    "bore_mm": 32
+   }
+  },
+  {
+   "id": "BED",
+   "type": "cooling_bed",
+   "params": {
+    "length_m": 60,
+    "width_m": 9,
+    "pitch_mm": 80
+   }
+  },
+  {
+   "id": "CSH",
+   "type": "cold_shear",
+   "params": {}
+  },
+  {
+   "id": "BND",
+   "type": "bundling",
+   "params": {}
+  },
+  {
+   "id": "DSP",
+   "type": "dispatch",
+   "params": {}
+  }
+ ],
+ "edges": [
+  {
+   "source": "SCRAP",
+   "target": "IF",
+   "share": 1
+  },
+  {
+   "source": "DRI",
+   "target": "IF",
+   "share": 1
+  },
+  {
+   "source": "IF",
+   "target": "LF",
+   "share": 1
+  },
+  {
+   "source": "LF",
+   "target": "CCM",
+   "share": 1
+  },
+  {
+   "source": "CCM",
+   "target": "HOT",
+   "share": 1
+  },
+  {
+   "source": "HOT",
+   "target": "IH",
+   "share": 1
+  },
+  {
+   "source": "IH",
+   "target": "DSC",
+   "share": 1.0
+  },
+  {
+   "source": "DSC",
+   "target": "RM",
+   "share": 1.0
+  },
+  {
+   "source": "RM",
+   "target": "CS1",
+   "share": 1.0
+  },
+  {
+   "source": "CS1",
+   "target": "IM",
+   "share": 1.0
+  },
+  {
+   "source": "IM",
+   "target": "FM",
+   "share": 1.0
+  },
+  {
+   "source": "FM",
+   "target": "QST",
+   "share": 1.0
+  },
+  {
+   "source": "QST",
+   "target": "BED",
+   "share": 1.0
+  },
+  {
+   "source": "BED",
+   "target": "CSH",
+   "share": 1.0
+  },
+  {
+   "source": "CSH",
+   "target": "BND",
+   "share": 1.0
+  },
+  {
+   "source": "BND",
+   "target": "DSP",
+   "share": 1.0
+  }
+ ],
+ "schema_version": 1,
+ "chemistry": {},
+ "factors": {}
+}

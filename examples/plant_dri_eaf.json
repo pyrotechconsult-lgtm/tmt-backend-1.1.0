@@ -1,0 +1,215 @@
+{
+ "name": "Gas DRI - EAF, two-strand slit rolling",
+ "product": {
+  "target_t_y": 450000.0
+ },
+ "nodes": [
+  {
+   "id": "SCRAP",
+   "type": "scrap_yard",
+   "params": {
+    "capacity": 700000.0
+   }
+  },
+  {
+   "id": "DRI",
+   "type": "gas_dri",
+   "params": {
+    "capacity": 500000.0
+   }
+  },
+  {
+   "id": "EAF",
+   "type": "eaf",
+   "params": {
+    "capacity": 700000.0
+   }
+  },
+  {
+   "id": "LF",
+   "type": "ladle_furnace",
+   "params": {
+    "capacity": 750000.0
+   }
+  },
+  {
+   "id": "CCM",
+   "type": "caster",
+   "params": {
+    "capacity": 700000.0,
+    "strands": 5
+   }
+  },
+  {
+   "id": "HOT",
+   "type": "hot_transfer",
+   "params": {
+    "time_s": 240
+   }
+  },
+  {
+   "id": "O2",
+   "type": "oxygen_plant",
+   "params": {
+    "capacity_kNm3_h": 8
+   }
+  },
+  {
+   "id": "WTP",
+   "type": "water_plant",
+   "params": {}
+  },
+  {
+   "id": "RHF",
+   "type": "reheat_furnace",
+   "params": {}
+  },
+  {
+   "id": "DSC",
+   "type": "descaler",
+   "params": {}
+  },
+  {
+   "id": "RM",
+   "type": "roughing_mill",
+   "params": {}
+  },
+  {
+   "id": "CS1",
+   "type": "crop_shear",
+   "params": {}
+  },
+  {
+   "id": "IM",
+   "type": "intermediate_mill",
+   "params": {}
+  },
+  {
+   "id": "FM",
+   "type": "finishing_mill",
+   "params": {
+    "diameter_mm": 12,
+    "strands": 2,
+    "speed_m_s": 13.5,
+    "motor_kW": 1000
+   }
+  },
+  {
+   "id": "QST",
+   "type": "qst_box",
+   "params": {
+    "bore_mm": 32,
+    "active": 4,
+    "pump_m3_h": 1800
+   }
+  },
+  {
+   "id": "BED",
+   "type": "cooling_bed",
+   "params": {
+    "length_m": 96,
+    "width_m": 12
+   }
+  },
+  {
+   "id": "CSH",
+   "type": "cold_shear",
+   "params": {}
+  },
+  {
+   "id": "BND",
+   "type": "bundling",
+   "params": {}
+  },
+  {
+   "id": "DSP",
+   "type": "dispatch",
+   "params": {}
+  }
+ ],
+ "edges": [
+  {
+   "source": "SCRAP",
+   "target": "EAF",
+   "share": 1
+  },
+  {
+   "source": "DRI",
+   "target": "EAF",
+   "share": 1
+  },
+  {
+   "source": "EAF",
+   "target": "LF",
+   "share": 1
+  },
+  {
+   "source": "LF",
+   "target": "CCM",
+   "share": 1
+  },
+  {
+   "source": "CCM",
+   "target": "HOT",
+   "share": 1
+  },
+  {
+   "source": "HOT",
+   "target": "RHF",
+   "share": 1
+  },
+  {
+   "source": "RHF",
+   "target": "DSC",
+   "share": 1.0
+  },
+  {
+   "source": "DSC",
+   "target": "RM",
+   "share": 1.0
+  },
+  {
+   "source": "RM",
+   "target": "CS1",
+   "share": 1.0
+  },
+  {
+   "source": "CS1",
+   "target": "IM",
+   "share": 1.0
+  },
+  {
+   "source": "IM",
+   "target": "FM",
+   "share": 1.0
+  },
+  {
+   "source": "FM",
+   "target": "QST",
+   "share": 1.0
+  },
+  {
+   "source": "QST",
+   "target": "BED",
+   "share": 1.0
+  },
+  {
+   "source": "BED",
+   "target": "CSH",
+   "share": 1.0
+  },
+  {
+   "source": "CSH",
+   "target": "BND",
+   "share": 1.0
+  },
+  {
+   "source": "BND",
+   "target": "DSP",
+   "share": 1.0
+  }
+ ],
+ "schema_version": 1,
+ "chemistry": {},
+ "factors": {}
+}

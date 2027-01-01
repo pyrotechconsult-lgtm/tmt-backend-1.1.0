@@ -1,0 +1,184 @@
+{
+ "name": "Stand-alone re-rolling mill, cold charge",
+ "product": {
+  "target_t_y": 150000.0,
+  "side_mm": 110,
+  "height_mm": 110,
+  "length_m": 6
+ },
+ "nodes": [
+  {
+   "id": "BUY",
+   "type": "billet_purchase",
+   "params": {
+    "capacity": 250000.0
+   }
+  },
+  {
+   "id": "YARD",
+   "type": "billet_yard",
+   "params": {
+    "hours": 72
+   }
+  },
+  {
+   "id": "WTP",
+   "type": "water_plant",
+   "params": {
+    "capacity_m3_h": 900
+   }
+  },
+  {
+   "id": "RHF",
+   "type": "reheat_furnace",
+   "params": {
+    "fuel": "producer_gas",
+    "length_m": 15,
+    "pitch_mm": 150,
+    "T_preheat": 950,
+    "air_preheat_C": 300,
+    "width_m": 6.6,
+    "offgas_C": 720
+   }
+  },
+  {
+   "id": "DSC",
+   "type": "descaler",
+   "params": {}
+  },
+  {
+   "id": "RM",
+   "type": "roughing_mill",
+   "params": {
+    "roll_mm": 450,
+    "motor_kW": 250,
+    "stands": 6
+   }
+  },
+  {
+   "id": "CS1",
+   "type": "crop_shear",
+   "params": {}
+  },
+  {
+   "id": "IM",
+   "type": "intermediate_mill",
+   "params": {
+    "roll_mm": 360,
+    "motor_kW": 300,
+    "stands": 6
+   }
+  },
+  {
+   "id": "FM",
+   "type": "finishing_mill",
+   "params": {
+    "roll_mm": 300,
+    "motor_kW": 400,
+    "stands": 4,
+    "diameter_mm": 12,
+    "speed_m_s": 11,
+    "gap_s": 5
+   }
+  },
+  {
+   "id": "QST",
+   "type": "qst_box",
+   "params": {
+    "banks": 5,
+    "active": 4,
+    "bore_mm": 32,
+    "pump_m3_h": 700
+   }
+  },
+  {
+   "id": "BED",
+   "type": "cooling_bed",
+   "params": {
+    "length_m": 48,
+    "width_m": 8,
+    "pitch_mm": 75
+   }
+  },
+  {
+   "id": "CSH",
+   "type": "cold_shear",
+   "params": {}
+  },
+  {
+   "id": "BND",
+   "type": "bundling",
+   "params": {}
+  },
+  {
+   "id": "DSP",
+   "type": "dispatch",
+   "params": {}
+  }
+ ],
+ "edges": [
+  {
+   "source": "BUY",
+   "target": "YARD",
+   "share": 1
+  },
+  {
+   "source": "YARD",
+   "target": "RHF",
+   "share": 1
+  },
+  {
+   "source": "RHF",
+   "target": "DSC",
+   "share": 1.0
+  },
+  {
+   "source": "DSC",
+   "target": "RM",
+   "share": 1.0
+  },
+  {
+   "source": "RM",
+   "target": "CS1",
+   "share": 1.0
+  },
+  {
+   "source": "CS1",
+   "target": "IM",
+   "share": 1.0
+  },
+  {
+   "source": "IM",
+   "target": "FM",
+   "share": 1.0
+  },
+  {
+   "source": "FM",
+   "target": "QST",
+   "share": 1.0
+  },
+  {
+   "source": "QST",
+   "target": "BED",
+   "share": 1.0
+  },
+  {
+   "source": "BED",
+   "target": "CSH",
+   "share": 1.0
+  },
+  {
+   "source": "CSH",
+   "target": "BND",
+   "share": 1.0
+  },
+  {
+   "source": "BND",
+   "target": "DSP",
+   "share": 1.0
+  }
+ ],
+ "schema_version": 1,
+ "chemistry": {},
+ "factors": {}
+}

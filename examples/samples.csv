@@ -1,0 +1,3 @@
+sample_id,heat_id,billet_id,strand,cut_id,bundle_id,longitudinal_position,radial_position_mm,lab_id,measured_utc,released_utc,method,standard_ref,property,value,unit
+SYN001-T1,SYN001,SYN001-S1-B01,1,C003,SYN001-BD001,body,,LAB-DEMO,,,tensile,to be entered,YS,,MPa
+SYN001-M1,SYN001,SYN001-S1-B01,1,C003,SYN001-BD001,head,,LAB-DEMO,,,macroetch,to be entered,rim_thickness,,mm

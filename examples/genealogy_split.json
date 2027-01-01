@@ -1,0 +1,63 @@
+{
+ "synthetic": true,
+ "heat": "DEMO-AA1BDE",
+ "cast_strand": "DEMO-AA1BDE-S1",
+ "billet": "DEMO-AA1BDE-S1-B01",
+ "billet_kg": 2119.5,
+ "route": [
+  "HOT",
+  "RHF",
+  "DSC",
+  "RM",
+  "CS1",
+  "IM",
+  "FM",
+  "QST",
+  "BED",
+  "CSH",
+  "BND"
+ ],
+ "lanes": [
+  {
+   "id": "DEMO-AA1BDE-S1-B01-L1",
+   "bars": 97,
+   "mass_kg": 1030.3170341258492
+  },
+  {
+   "id": "DEMO-AA1BDE-S1-B01-L2",
+   "bars": 97,
+   "mass_kg": 1030.3170341258492
+  }
+ ],
+ "bars": 194,
+ "bundle": "DEMO-AA1BDE-BD001",
+ "samples": [
+  {
+   "id": "DEMO-AA1BDE-T1",
+   "from": "DEMO-AA1BDE-S1-B01-L1",
+   "position": "body",
+   "test": "tensile",
+   "state": "no measurement"
+  },
+  {
+   "id": "DEMO-AA1BDE-M1",
+   "from": "DEMO-AA1BDE-S1-B01-L1",
+   "position": "body",
+   "test": "macroetch",
+   "state": "no measurement"
+  }
+ ],
+ "losses_kg": {
+  "scale_metal_kg": 17.242118888157375,
+  "crops_kg": 15.36357035910762,
+  "tails_kg": 6.996437660100582,
+  "cobbles_kg": 8.478000000000002,
+  "rejects_kg": 10.356955116842705,
+  "samples_kg": 0.4,
+  "carbon_to_gas_kg": 0.02884972409277828,
+  "residual_kg": 5.329070518200751e-13,
+  "gross_scale_kg": 22.538717500859313,
+  "oxygen_in_scale_kg": 5.296598612701939
+ },
+ "hold_reason": "No laboratory results are linked"
+}
